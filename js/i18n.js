@@ -1836,7 +1836,7 @@
   };
 
   /* ── Apply translations ──────────────────────────────────── */
-  var currentLang = localStorage.getItem('seva-lang') || 'pt';
+  var currentLang = ((location.search.match(/[?&]lang=(pt|en|es)(?:&|$)/)||[])[1]||localStorage.getItem('seva-lang')) || 'pt';
 
   function applyTranslations(lang) {
     var t = translations[lang] || translations.pt;
