@@ -155,6 +155,16 @@
     #footer .footer-bottom{padding-bottom:84px}
     @media(min-width:700px){.rv-inc{grid-template-columns:repeat(4,1fr)}.rv-grid{grid-template-columns:repeat(2,1fr)}.rv-gallery{grid-template-columns:repeat(4,1fr);gap:14px}}
     @media(min-width:980px){.rv-split{grid-template-columns:1fr 1.05fr}.rv-grid--3{grid-template-columns:repeat(3,1fr)}.rv-menus{grid-template-columns:repeat(3,1fr)}}
+    .rv-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+    .rv-track::-webkit-scrollbar{display:none}
+    .rv-card-img .rv-track img{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+    .rv-qty{z-index:2;pointer-events:none}
+    .rv-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(15,15,15,.45);color:#fff;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;padding-bottom:4px;transition:background .2s}
+    .rv-nav:hover{background:var(--verde-dark)}
+    .rv-prev{left:10px}.rv-next{right:10px}
+    .rv-dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;display:flex;gap:7px;padding:6px 10px;border-radius:999px;background:rgba(15,15,15,.4);pointer-events:none}
+    .rv-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .2s}
+    .rv-dots i.on{background:#fff}
   </style>
 </head>
 <body>
@@ -236,34 +246,34 @@
       <div class="rv-group reveal"><h3>Entradas</h3><p>Por pessoa: 2 tapas de gravlax, 2 tapas de jamón e 1 ceviche</p></div>
       <div class="rv-grid rv-grid--3">
         <article class="rv-card reveal">
-          <div class="rv-card-img"><img src="images/reveillon/tapa-gravlax.webp" alt="Duas tapas de gravlax em prato cinza" loading="lazy" decoding="async" width="800" height="600"><span class="rv-qty">2 por pessoa</span></div>
+          <div class="rv-card-img" data-carousel><div class="rv-track"><img src="images/reveillon/tapa-gravlax.webp" alt="Duas tapas de gravlax em prato cinza" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/tapa-gravlax-2.webp" alt="Duas tapas de gravlax em prato cinza — foto 2" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/tapa-gravlax-3.webp" alt="Duas tapas de gravlax em prato cinza — foto 3" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/tapa-gravlax-4.webp" alt="Duas tapas de gravlax em prato cinza — foto 4" loading="lazy" decoding="async" width="800" height="600"></div><span class="rv-qty">2 por pessoa</span><button type="button" class="rv-nav rv-prev" aria-label="Foto anterior">‹</button><button type="button" class="rv-nav rv-next" aria-label="Próxima foto">›</button><div class="rv-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
           <div class="rv-card-body"><h4>Tapa de Gravlax</h4><p>Salmão curado na casa, na baguete italiana, com pesto de manjericão e azeite de coentro.</p></div>
         </article>
         <article class="rv-card reveal">
-          <div class="rv-card-img"><img src="images/reveillon/tapa-jamon.webp" alt="Duas tapas de jamón com presunto espanhol em prato claro" loading="lazy" decoding="async" width="800" height="600"><span class="rv-qty">2 por pessoa</span></div>
+          <div class="rv-card-img" data-carousel><div class="rv-track"><img src="images/reveillon/tapa-jamon.webp" alt="Duas tapas de jamón com presunto espanhol em prato claro" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/tapa-jamon-2.webp" alt="Duas tapas de jamón com presunto espanhol em prato claro — foto 2" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/tapa-jamon-3.webp" alt="Duas tapas de jamón com presunto espanhol em prato claro — foto 3" loading="lazy" decoding="async" width="800" height="600"></div><span class="rv-qty">2 por pessoa</span><button type="button" class="rv-nav rv-prev" aria-label="Foto anterior">‹</button><button type="button" class="rv-nav rv-next" aria-label="Próxima foto">›</button><div class="rv-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
           <div class="rv-card-body"><h4>Tapa de Jamón</h4><p>Presunto espanhol na baguete italiana, com pesto de rúcula. Finalizada com manjericão, gergelim preto, azeite e cebolinha.</p></div>
         </article>
         <article class="rv-card reveal">
-          <div class="rv-card-img"><img src="images/reveillon/ceviche.webp" alt="Ceviche de pescada amarela com cebola roxa, milho e coentro" loading="lazy" decoding="async" width="800" height="600"><span class="rv-qty">1 por pessoa</span></div>
+          <div class="rv-card-img" data-carousel><div class="rv-track"><img src="images/reveillon/ceviche.webp" alt="Ceviche de pescada amarela com cebola roxa, milho e coentro" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/ceviche-2.webp" alt="Ceviche de pescada amarela com cebola roxa, milho e coentro — foto 2" loading="lazy" decoding="async" width="800" height="600"></div><span class="rv-qty">1 por pessoa</span><button type="button" class="rv-nav rv-prev" aria-label="Foto anterior">‹</button><button type="button" class="rv-nav rv-next" aria-label="Próxima foto">›</button><div class="rv-dots" aria-hidden="true"><i class="on"></i><i></i></div></div>
           <div class="rv-card-body"><h4>Ceviche</h4><p>Pescada amarela em cubos com leche de tigre, milho espanhol, cebola roxa, pimenta dedo-de-moça e coentro.</p></div>
         </article>
       </div>
       <div class="rv-group reveal"><h3>Pratos principais</h3><p>1 por pessoa, escolhido antes pelo formulário</p></div>
       <div class="rv-grid">
         <article class="rv-card reveal">
-          <div class="rv-card-img"><img src="images/reveillon/risoto-camarao.webp" alt="Risoto de camarão com brotos em prato azul claro" loading="lazy" decoding="async" width="800" height="600"></div>
+          <div class="rv-card-img" data-carousel><div class="rv-track"><img src="images/reveillon/risoto-camarao.webp" alt="Risoto de camarão com brotos em prato azul claro" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/risoto-camarao-2.webp" alt="Risoto de camarão com brotos em prato azul claro — foto 2" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/risoto-camarao-3.webp" alt="Risoto de camarão com brotos em prato azul claro — foto 3" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/risoto-camarao-4.webp" alt="Risoto de camarão com brotos em prato azul claro — foto 4" loading="lazy" decoding="async" width="800" height="600"></div><button type="button" class="rv-nav rv-prev" aria-label="Foto anterior">‹</button><button type="button" class="rv-nav rv-next" aria-label="Próxima foto">›</button><div class="rv-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
           <div class="rv-card-body"><h4>Risoto de Camarão</h4><p>Arroz arbóreo com camarão rosa, parmesão e manteiga, finalizado ao azeite de coentro.</p></div>
         </article>
         <article class="rv-card reveal">
-          <div class="rv-card-img"><img src="images/reveillon/risoto-cogumelos.webp" alt="Risoto de cogumelos com cogumelo grelhado por cima" loading="lazy" decoding="async" width="800" height="600"></div>
+          <div class="rv-card-img" data-carousel><div class="rv-track"><img src="images/reveillon/risoto-cogumelos.webp" alt="Risoto de cogumelos com cogumelo grelhado por cima" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/risoto-cogumelos-2.webp" alt="Risoto de cogumelos com cogumelo grelhado por cima — foto 2" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/risoto-cogumelos-3.webp" alt="Risoto de cogumelos com cogumelo grelhado por cima — foto 3" loading="lazy" decoding="async" width="800" height="600"></div><button type="button" class="rv-nav rv-prev" aria-label="Foto anterior">‹</button><button type="button" class="rv-nav rv-next" aria-label="Próxima foto">›</button><div class="rv-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
           <div class="rv-card-body"><h4>Risoto de Cogumelos</h4><p>Arroz arbóreo com mix de cogumelos shiitake, shimeji e paris, finalizado com parmesão.</p></div>
         </article>
         <article class="rv-card reveal">
-          <div class="rv-card-img"><img src="images/reveillon/robalo.webp" alt="Filé de robalo grelhado com aspargo e endívia" loading="lazy" decoding="async" width="800" height="600"></div>
+          <div class="rv-card-img" data-carousel><div class="rv-track"><img src="images/reveillon/robalo.webp" alt="Filé de robalo grelhado com aspargo e endívia" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/robalo-2.webp" alt="Filé de robalo grelhado com aspargo e endívia — foto 2" loading="lazy" decoding="async" width="800" height="600"></div><button type="button" class="rv-nav rv-prev" aria-label="Foto anterior">‹</button><button type="button" class="rv-nav rv-next" aria-label="Próxima foto">›</button><div class="rv-dots" aria-hidden="true"><i class="on"></i><i></i></div></div>
           <div class="rv-card-body"><h4>Robalo com Creme de Gorgonzola</h4><p>Robalo com creme de gorgonzola, finalizado com aspargo, endívia, azeite defumado e azeite de coentro.</p></div>
         </article>
         <article class="rv-card reveal">
-          <div class="rv-card-img"><img src="images/reveillon/mignon.webp" alt="Filé-mignon com arroz vermelho, batata bolinha e pesto de rúcula" loading="lazy" decoding="async" width="800" height="600"></div>
+          <div class="rv-card-img" data-carousel><div class="rv-track"><img src="images/reveillon/mignon.webp" alt="Filé-mignon com arroz vermelho, batata bolinha e pesto de rúcula" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/mignon-2.webp" alt="Filé-mignon com arroz vermelho, batata bolinha e pesto de rúcula — foto 2" loading="lazy" decoding="async" width="800" height="600"><img src="images/reveillon/mignon-3.webp" alt="Filé-mignon com arroz vermelho, batata bolinha e pesto de rúcula — foto 3" loading="lazy" decoding="async" width="800" height="600"></div><button type="button" class="rv-nav rv-prev" aria-label="Foto anterior">‹</button><button type="button" class="rv-nav rv-next" aria-label="Próxima foto">›</button><div class="rv-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
           <div class="rv-card-body"><h4>Mignon ao Pesto</h4><p>Filé-mignon, arroz vermelho com parmesão, batata bolinha e pesto de rúcula da casa. Finalizado com azeite e parmesão.</p></div>
         </article>
       </div>
@@ -414,5 +424,17 @@
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/main.min.js" defer></script>
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach(function (c) {
+      var t = c.querySelector('.rv-track'), d = c.querySelectorAll('.rv-dots i'), n = d.length;
+      function at() { return Math.round(t.scrollLeft / t.clientWidth); }
+      function go(step) { t.scrollTo({ left: ((at() + step + n) % n) * t.clientWidth, behavior: 'smooth' }); }
+      c.querySelector('.rv-prev').addEventListener('click', function () { go(-1); });
+      c.querySelector('.rv-next').addEventListener('click', function () { go(1); });
+      t.addEventListener('scroll', function () {
+        var k = at(); d.forEach(function (e, x) { e.classList.toggle('on', x === k); });
+      }, { passive: true });
+    });
+  </script>
 </body>
 </html>
